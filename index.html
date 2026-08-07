@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#176b56" />
+    <meta name="description" content="시니어 생활지원·동행 서비스 수요조사입니다. 약 3분이면 참여할 수 있습니다." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="시니어 생활지원 서비스 수요조사" />
+    <meta property="og:description" content="더 안전하고 편리한 시니어 생활지원 서비스를 위한 3분 설문에 참여해 주세요." />
+    <title>시니어 생활지원 서비스 수요조사</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <noscript>
+      <div class="noscript">이 설문에 참여하려면 브라우저의 JavaScript를 켜 주세요.</div>
+    </noscript>
+
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="시니어 라이프 설문 처음으로">
+          <span class="brand-mark" aria-hidden="true">온</span>
+          <span>
+            <strong>시니어 라이프</strong>
+            <small>생활지원 서비스 수요조사</small>
+          </span>
+        </a>
+        <span id="demo-badge" class="demo-badge" hidden>미리보기</span>
+      </header>
+
+      <div id="progress-region" class="progress-region" hidden>
+        <div class="progress-meta">
+          <span id="progress-label">진행률 0%</span>
+          <span id="question-count">1 / 14</span>
+        </div>
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-labelledby="progress-label"
+        >
+          <span id="progress-bar" class="progress-bar"></span>
+        </div>
+      </div>
+
+      <main id="main-content" tabindex="-1">
+        <section id="intro-screen" class="screen intro-card" aria-labelledby="intro-title">
+          <p class="eyebrow">약 3분 · 14문항</p>
+          <h1 id="intro-title">더 나은 시니어 생활지원 서비스를 함께 만들어 주세요</h1>
+          <p class="intro-copy">
+            병원동행, 외출, 안부 확인 등 어르신과 가족에게 실제로 필요한 서비스를 알아보기 위한 조사입니다.
+          </p>
+
+          <ul class="intro-points" aria-label="설문 안내">
+            <li>
+              <span class="point-icon" aria-hidden="true">✓</span>
+              <span><strong>익명 응답</strong><small>이름·주소 등 개인정보를 묻지 않습니다.</small></span>
+            </li>
+            <li>
+              <span class="point-icon" aria-hidden="true">✓</span>
+              <span><strong>간편한 선택</strong><small>대부분 보기만 눌러 답할 수 있습니다.</small></span>
+            </li>
+            <li>
+              <span class="point-icon" aria-hidden="true">✓</span>
+              <span><strong>연락처는 선택</strong><small>체험 안내를 원하는 분만 별도 동의 후 입력합니다.</small></span>
+            </li>
+          </ul>
+
+          <div id="source-note" class="source-note" hidden></div>
+
+          <button id="start-button" class="button button-primary button-large" type="button">
+            설문 시작하기
+          </button>
+          <p class="fine-print">설문 참여는 자율이며 언제든 중단할 수 있습니다.</p>
+        </section>
+
+        <section id="question-screen" class="screen question-card" aria-live="polite" hidden>
+          <form id="survey-form" novalidate>
+            <div id="concept-box" class="concept-box" hidden></div>
+            <p id="question-kicker" class="question-kicker"></p>
+            <h2 id="question-title"></h2>
+            <p id="question-help" class="question-help"></p>
+
+            <fieldset id="options-list" class="options-list">
+              <legend class="sr-only">답변 보기</legend>
+            </fieldset>
+
+            <div id="contact-panel" class="contact-panel" hidden>
+              <h3>체험 안내를 받아보시겠어요?</h3>
+              <p>
+                선택 동의한 경우에만 연락처를 수집합니다. 동의하지 않아도 설문 제출에는 영향이 없습니다.
+              </p>
+              <label class="consent-row" for="contact-consent">
+                <input id="contact-consent" type="checkbox" />
+                <span>
+                  체험 안내를 위한 연락처 수집·이용에 동의합니다.
+                  <small id="retention-note">수집 항목: 휴대전화 또는 이메일 · 보관: 수집일로부터 최대 90일</small>
+                </span>
+              </label>
+              <div id="contact-input-wrap" class="contact-input-wrap" hidden>
+                <label for="contact-input">연락받을 휴대전화번호 또는 이메일</label>
+                <input
+                  id="contact-input"
+                  type="text"
+                  maxlength="100"
+                  autocomplete="off"
+                  placeholder="예: 010-1234-5678 또는 email@example.com"
+                />
+              </div>
+            </div>
+
+            <p id="validation-message" class="validation-message" role="alert" hidden></p>
+
+            <div class="navigation">
+              <button id="back-button" class="button button-secondary" type="button">이전</button>
+              <button id="next-button" class="button button-primary" type="submit">다음</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="complete-screen" class="screen complete-card" aria-labelledby="complete-title" tabindex="-1" hidden>
+          <div class="complete-icon" aria-hidden="true">✓</div>
+          <p class="eyebrow">참여 완료</p>
+          <h1 id="complete-title">소중한 의견을 보내주셔서 감사합니다</h1>
+          <p id="complete-message">응답이 정상적으로 접수되었습니다.</p>
+          <div class="receipt">
+            <span>응답 확인번호</span>
+            <strong id="receipt-id"></strong>
+          </div>
+          <p class="fine-print">확인번호는 중복 제출을 확인할 때만 사용하며 개인을 식별하지 않습니다.</p>
+          <button id="restart-button" class="button button-secondary" type="button">처음으로</button>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>시니어 라이프 플랫폼 시장조사 · 응답은 서비스 기획 목적으로만 사용됩니다.</p>
+      </footer>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
